@@ -72,9 +72,9 @@ Request 3: Person 3 and person 4 cannot be friends since person 0 and person 1 w
 ## Solution
 
 **Language:** C++  
-**Runtime:** 2147 ms (beats 5.77%)  
-**Memory:** 438.9 MB (beats 13.14%)  
-**Submitted:** 2026-11-30T13:56:26.682Z  
+**Runtime:** 2198 ms (beats 5.13%)  
+**Memory:** 438.7 MB (beats 13.14%)  
+**Submitted:** 2026-11-30T13:56:52.174Z  
 
 ```cpp
 class Solution {
