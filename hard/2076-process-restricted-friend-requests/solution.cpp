@@ -1,75 +1,57 @@
-
 class Solution {
 public:
-    vector<int> parent, sz;
-
-    int find(int x) {
-        if (parent[x] == x)
-            return x;
-
-        return parent[x] = find(parent[x]);
+    vector<int>parent;
+    int finding(int x){
+        if(parent[x]==x) return x;
+        return parent[x]=finding(parent[x]);
     }
 
-    void unite(int a, int b) {
-        a = find(a);
-        b = find(b);
-
-        if (a == b) return;
-
-        if (sz[a] < sz[b])
-            swap(a, b);
-
-        parent[b] = a;
-        sz[a] += sz[b];
+    void unions(int u,int v){
+        int parent_u=finding(u);
+        int parent_v=finding(v);
+        if(parent_u==parent_v)return;
+        parent[parent_v]=parent_u;
+        return;
     }
 
-    vector<bool> friendRequests(
-        int n,
-        vector<vector<int>>& restrictions,
-        vector<vector<int>>& requests
-    ) {
+    vector<bool> friendRequests(int n,vector<vector<int>>& restrictions,vector<vector<int>>& requests) {
+        unordered_map<int,vector<int>>boundrys;
+        for(auto it:restrictions){
+            boundrys[it[0]].push_back(it[1]);
+            boundrys[it[1]].push_back(it[0]);
+        }
+
         parent.resize(n);
-        sz.assign(n, 1);
-
-        for (int i = 0; i < n; i++)
-            parent[i] = i;
+        for(int i=0;i<n;i++) parent[i]=i;
 
         vector<bool> ans;
 
-        for (auto &req : requests) {
-            int u = req[0];
-            int v = req[1];
 
-            int pu = find(u);
-            int pv = find(v);
-
-            // Already in the same component
-            if (pu == pv) {
-                ans.push_back(true);
-                continue;
-            }
-
-            bool valid = true;
-
-            // Check all restrictions
-            for (auto &r : restrictions) {
-                int x = find(r[0]);
-                int y = find(r[1]);
-
-                if ((pu == x && pv == y) ||
-                    (pu == y && pv == x)) {
-                    valid = false;
-                    break;
+        for(auto wna_be_frnd:requests){
+            int u=wna_be_frnd[0];
+            int v=wna_be_frnd[1];
+            bool problem=false;
+            int parent_u=finding(u);
+            int parent_v=finding(v);
+            if(parent_u!=parent_v){
+                for(auto it:restrictions){
+                    int a=it[0];
+                    int b=it[1];
+                    int parent_a=finding(a);
+                    int parent_b=finding(b);
+                    if( (parent_a==parent_u && parent_b==parent_v) ||
+                        (parent_a==parent_v && parent_b==parent_u)){
+                            problem=true;
+                            break;
+                    }
                 }
             }
 
-            if (valid) {
-                unite(pu, pv);
+            if(!problem){
+                unions(u,v);
                 ans.push_back(true);
             }
-            else {
-                ans.push_back(false);
-            }
+            else ans.push_back(false);
         }
 
         return ans;
