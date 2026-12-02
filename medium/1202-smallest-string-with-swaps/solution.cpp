@@ -1,49 +1,54 @@
 class Solution {
 public:
-    int n;
-    int m;
-    vector<int>vis;
-    void dfs(unordered_map<int,vector<int>> &graph,int node,vector<int>&idx){
-        vis[node]=m;
-        idx.push_back(node);
-        for(int &x:graph[node]){
-            if(!vis[x])dfs(graph,x,idx);
-        }
+    vector<int>parent;
+    int finding(int x){
+        if(parent[x]==x) return x;
+        return parent[x]=finding(parent[x]);
+    }
+
+    void unions(int u,int v){
+        int parent_u=finding(u);
+        int parent_v=finding(v);
+        if(parent_u==parent_v)return;
+        parent[parent_v]=parent_u;
         return;
     }
+
     string smallestStringWithSwaps(string s, vector<vector<int>>& pairs) {
-        n=s.size();
-        unordered_map<int,vector<int>>graph;
-        vis.assign(n,0);
-        for(auto &v:pairs){
-            graph[v[0]].push_back(v[1]);
-            graph[v[1]].push_back(v[0]);
+        sort(pairs.begin(),pairs.end());
+        int n=s.size();
+        parent.resize(n);
+
+        for(int i=0;i<n;i++)parent[i]=i;
+
+        for(int i=0;i<pairs.size();i++){
+            int u=pairs[i][0];
+            int v=pairs[i][1];
+            unions(u,v);
         }
-        m=1;
-        vector<char>ans(n); 
 
-        for(int i=0;i<n;i++)ans[i]=s[i];
-
+        for(int i=0;i<n;i++)int k=finding(i);
+        unordered_map<int,vector<int>>mp;
+        
         for(int i=0;i<n;i++){
-            vector<int>idx;
-            if(!vis[i]) dfs(graph,i,idx);
-            else continue;
- 
-            vector<char>character;
-            for(int x:idx)character.push_back(s[x]);
-
-            sort(idx.begin(),idx.end());
-            sort(character.begin(),character.end());
-            
-            for(int k=0;k<idx.size();k++){
-                ans[idx[k]]=character[k];
-            }
-            m++;
+            mp[parent[i]].push_back(i);
         }
 
-        string a=""; 
-        for(char ch:ans)a+=ch; 
-        return a;
-
+        for(auto it:mp){
+            int parent=it.first;
+            vector<int>grp_idx=it.second;
+            string lexi="";
+            if(!grp_idx.empty()){
+                for(int x:grp_idx){
+                    lexi+=s[x];
+                }
+                sort(lexi.begin(),lexi.end());
+                int k=0;
+                for(int x:grp_idx){
+                    s[x]=lexi[k++];
+                }
+            }
+        }
+        return s;
     }
 };
