@@ -4,18 +4,18 @@
 
 ## Problem
 
-Given the root of a binary tree, return the number of nodes where the value of the node is equal to the average of the values in its subtree.
+Given the `root` of a binary tree, return *the number of nodes where the value of the node is equal to the **average** of the values in its **subtree***.
 
-Note:
+**Note:**
 
-
-	The average of n elements is the sum of the n elements divided by n and rounded down to the nearest integer.
-	A subtree of root is a tree consisting of root and all of its descendants.
-
+- The average of n elements is the sum of the n elements divided by n and rounded down to the nearest integer.
+- A subtree of root is a tree consisting of root and all of its descendants.
 
  
-Example 1:
 
+**Example 1:**
+
+```
 Input: root = [4,8,5,0,1,null,6]
 Output: 5
 Explanation: 
@@ -25,27 +25,30 @@ For the node with value 0: The average of its subtree is 0 / 1 = 0.
 For the node with value 1: The average of its subtree is 1 / 1 = 1.
 For the node with value 6: The average of its subtree is 6 / 1 = 6.
 
+```
 
-Example 2:
+**Example 2:**
 
+```
 Input: root = [1]
 Output: 1
 Explanation: For the node with value 1: The average of its subtree is 1 / 1 = 1.
 
+```
 
  
-Constraints:
 
+**Constraints:**
 
-	The number of nodes in the tree is in the range [1, 1000].
-	0 <= Node.val <= 1000
+- The number of nodes in the tree is in the range [1, 1000].
+- 0 <= Node.val <= 1000
 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 7 ms (beats 54.96%)  
-**Memory:** 15.7 MB (beats 64.72%)  
-**Submitted:** 2026-09-10T02:46:58.353Z  
+**Runtime:** 8 ms (beats 38.41%)  
+**Memory:** 21 MB (beats 5.46%)  
+**Submitted:** 2026-12-02T16:18:37.629Z  
 
 ```cpp
 /**
@@ -61,27 +64,31 @@ Constraints:
  */
 class Solution {
 public:
-    int ans = 0;
-
-    pair<int, int> solve(TreeNode* root) {
-        if (root == nullptr)
-            return {0, 0};
-
-        auto left = solve(root->left);
-        auto right = solve(root->right);
-
-        int sum = left.first + right.first + root->val;
-        int count = left.second + right.second + 1;
-
-        if (sum / count == root->val)
-            ans++;
-
-        return {sum, count};
+    unordered_map<TreeNode*,int>summ;
+    int cnt;
+    int sumation(TreeNode*node){
+        if(!node)return 0;
+        int left=sumation(node->left);
+        int right=sumation(node->right);
+        summ[node]=node->val+left+right;
+        return node->val+left+right;
+    }
+    int solve(TreeNode*node){
+        if(!node)return 0;
+        int left=solve(node->left);
+        int right=solve(node->right);
+        int number_of_child=left+right+1;
+        int avg=summ[node]/number_of_child;
+        if(avg==node->val)cnt++;
+        return number_of_child;
     }
 
     int averageOfSubtree(TreeNode* root) {
+        cnt=0;
+        sumation(root);
         solve(root);
-        return ans;
+        
+        return cnt;
     }
 };
 ```
