@@ -11,26 +11,30 @@
  */
 class Solution {
 public:
-    int ans = 0;
-
-    pair<int, int> solve(TreeNode* root) {
-        if (root == nullptr)
-            return {0, 0};
-
-        auto left = solve(root->left);
-        auto right = solve(root->right);
-
-        int sum = left.first + right.first + root->val;
-        int count = left.second + right.second + 1;
-
-        if (sum / count == root->val)
-            ans++;
-
-        return {sum, count};
+    unordered_map<TreeNode*,int>summ;
+    int cnt;
+    int sumation(TreeNode*node){
+        if(!node)return 0;
+        int left=sumation(node->left);
+        int right=sumation(node->right);
+        summ[node]=node->val+left+right;
+        return node->val+left+right;
+    }
+    int solve(TreeNode*node){
+        if(!node)return 0;
+        int left=solve(node->left);
+        int right=solve(node->right);
+        int number_of_child=left+right+1;
+        int avg=summ[node]/number_of_child;
+        if(avg==node->val)cnt++;
+        return number_of_child;
     }
 
     int averageOfSubtree(TreeNode* root) {
+        cnt=0;
+        sumation(root);
         solve(root);
-        return ans;
+        
+        return cnt;
     }
 };
