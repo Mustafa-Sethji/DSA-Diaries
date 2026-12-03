@@ -46,9 +46,9 @@ Output: 1
 ## Solution
 
 **Language:** C++  
-**Runtime:** 863 ms (beats 5.64%)  
-**Memory:** 243.6 MB (beats 9.07%)  
-**Submitted:** 2026-12-03T08:40:31.882Z  
+**Runtime:** 13 ms (beats 40.93%)  
+**Memory:** 182.8 MB (beats 31.86%)  
+**Submitted:** 2026-12-03T08:59:43.869Z  
 
 ```cpp
 /**
@@ -65,7 +65,7 @@ Output: 1
 class Solution {
 public:
     int palindromic_cnt;
-    bool checker(vector<int>freq){
+    bool checker(vector<int>&freq){
         int odd_cnt=0;
         for(int i=0;i<10;i++){
             if(freq[i]%2!=0){
