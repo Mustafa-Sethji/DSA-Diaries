@@ -12,7 +12,7 @@
 class Solution {
 public:
     int palindromic_cnt;
-    bool checker(vector<int>freq){
+    bool checker(vector<int>&freq){
         int odd_cnt=0;
         for(int i=0;i<10;i++){
             if(freq[i]%2!=0){
