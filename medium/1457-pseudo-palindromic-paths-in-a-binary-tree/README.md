@@ -46,9 +46,9 @@ Output: 1
 ## Solution
 
 **Language:** C++  
-**Runtime:** 887 ms (beats 5.39%)  
+**Runtime:** 863 ms (beats 5.64%)  
 **Memory:** 243.6 MB (beats 9.07%)  
-**Submitted:** 2026-12-03T08:40:11.444Z  
+**Submitted:** 2026-12-03T08:40:31.882Z  
 
 ```cpp
 /**
