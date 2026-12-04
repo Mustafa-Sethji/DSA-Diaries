@@ -51,8 +51,8 @@ Output: "abc"
 
 **Language:** C++  
 **Runtime:** 6 ms (beats 18.86%)  
-**Memory:** 24.6 MB (beats 9.27%)  
-**Submitted:** 2026-12-04T17:52:50.556Z  
+**Memory:** 23.3 MB (beats 17.62%)  
+**Submitted:** 2026-12-04T18:00:42.256Z  
 
 ```cpp
 /**
@@ -69,7 +69,7 @@ Output: "abc"
 class Solution {
 public:
     vector<string>words;
-    void traverse(TreeNode*node,string s){
+    void traverse(TreeNode*node,string &s){
         if(!node->left && !node->right){
             s+=node->val+'a';
             reverse(s.begin(),s.end());
@@ -87,7 +87,8 @@ public:
         return;
     }
     string smallestFromLeaf(TreeNode* root) {
-        traverse(root,"");
+        string k="";
+        traverse(root,k);
         sort(words.begin(),words.end());
         return words[0];
     }
