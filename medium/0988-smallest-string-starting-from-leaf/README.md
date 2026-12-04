@@ -51,8 +51,8 @@ Output: "abc"
 
 **Language:** C++  
 **Runtime:** 6 ms (beats 18.86%)  
-**Memory:** 23.3 MB (beats 17.62%)  
-**Submitted:** 2026-12-04T18:00:42.256Z  
+**Memory:** 23.2 MB (beats 19.94%)  
+**Submitted:** 2026-12-04T18:02:25.599Z  
 
 ```cpp
 /**
