@@ -12,7 +12,7 @@
 class Solution {
 public:
     vector<string>words;
-    void traverse(TreeNode*node,string s){
+    void traverse(TreeNode*node,string &s){
         if(!node->left && !node->right){
             s+=node->val+'a';
             reverse(s.begin(),s.end());
@@ -30,7 +30,8 @@ public:
         return;
     }
     string smallestFromLeaf(TreeNode* root) {
-        traverse(root,"");
+        string k="";
+        traverse(root,k);
         sort(words.begin(),words.end());
         return words[0];
     }
