@@ -48,9 +48,9 @@ Explanation: The shortest path is: 2 → 1.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 345 ms (beats 10.45%)  
-**Memory:** 358.4 MB (beats 6.73%)  
-**Submitted:** 2026-12-05T06:18:16.474Z  
+**Runtime:** 330 ms (beats 10.73%)  
+**Memory:** 358.6 MB (beats 6.73%)  
+**Submitted:** 2026-12-05T06:18:39.037Z  
 
 ```cpp
 /**
