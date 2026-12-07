@@ -38,9 +38,9 @@ Output: 1
 ## Solution
 
 **Language:** C++  
-**Runtime:** 3 ms (beats 6.48%)  
+**Runtime:** 2 ms (beats 10.99%)  
 **Memory:** 25.8 MB (beats 15.84%)  
-**Submitted:** 2026-12-07T11:59:20.824Z  
+**Submitted:** 2026-12-07T11:59:50.323Z  
 
 ```cpp
 /**
