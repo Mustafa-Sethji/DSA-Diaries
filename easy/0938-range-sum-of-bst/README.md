@@ -38,9 +38,9 @@ Explanation: Nodes 6, 7, and 10 are in the range [6, 10]. 6 + 7 + 10 = 23.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 29.36%)  
-**Memory:** 64.8 MB (beats 91.96%)  
-**Submitted:** 2026-12-07T11:45:01.175Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 65 MB (beats 19.69%)  
+**Submitted:** 2026-12-07T11:45:08.549Z  
 
 ```cpp
 /**
