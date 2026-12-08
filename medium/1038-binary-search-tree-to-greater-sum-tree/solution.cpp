@@ -26,10 +26,9 @@ public:
         for(int i=0;i<n;i++){
             sum+=v[n-i-1]->val;
             suffix[n-i-1]=sum;
+            v[n-i-1]->val=suffix[n-i-1];
         }
-        for(int i=0;i<n;i++){
-            v[i]->val=suffix[i];
-        }
+        
         return root;
     }
 };
