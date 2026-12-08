@@ -59,7 +59,7 @@ The average difference of index 0 is: |0 / 1 - 0| = |0 - 0| = 0.
 **Language:** C++  
 **Runtime:** 3 ms (beats 77.09%)  
 **Memory:** 82.2 MB (beats 47.44%)  
-**Submitted:** 2026-12-08T19:20:31.916Z  
+**Submitted:** 2026-12-08T19:19:44.812Z  
 
 ```cpp
 class Solution {
@@ -82,10 +82,13 @@ public:
             long long l_num=sum;
             long long r_num=totalSum-sum;
             long long ans;
+            if(l_ele==0){
+                ans=abs(0-(r_num/r_ele));
+            }
             if(r_ele==0){
                 ans=abs((l_num/l_ele)-0);
             }
-            else ans=abs((l_num/l_ele)-(r_num/r_ele));
+            if(l_ele!=0 && r_ele!=0)ans=abs((l_num/l_ele)-(r_num/r_ele));
             if(mini>ans){
                 mini=ans;
                 idx=i;
