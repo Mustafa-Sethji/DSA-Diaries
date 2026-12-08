@@ -57,9 +57,9 @@ The average difference of index 0 is: |0 / 1 - 0| = |0 - 0| = 0.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 16 ms (beats 6.74%)  
-**Memory:** 94.8 MB (beats 10.24%)  
-**Submitted:** 2026-12-08T16:13:32.309Z  
+**Runtime:** 14 ms (beats 6.74%)  
+**Memory:** 94.9 MB (beats 5.39%)  
+**Submitted:** 2026-12-08T19:15:38.671Z  
 
 ```cpp
 class Solution {
