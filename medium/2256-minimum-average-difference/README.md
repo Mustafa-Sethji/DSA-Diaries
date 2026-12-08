@@ -57,9 +57,9 @@ The average difference of index 0 is: |0 / 1 - 0| = |0 - 0| = 0.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 14 ms (beats 6.74%)  
+**Runtime:** 11 ms (beats 14.29%)  
 **Memory:** 94.9 MB (beats 5.39%)  
-**Submitted:** 2026-12-08T19:15:38.671Z  
+**Submitted:** 2026-12-08T19:19:30.251Z  
 
 ```cpp
 class Solution {
@@ -68,23 +68,20 @@ public:
         int n=nums.size();
         vector<long long>prefix(n,0);
         vector<long long>suffix(n,0);
-        long long sum=0;
+        long long totalSum=0;
         for(int i=0;i<n;i++){
-            sum+=nums[i];
-            prefix[i]=sum;
+            totalSum+=nums[i];
         }
-        sum=0;
+
         int idx=n;
-        for(int i=0;i<n;i++){
-            suffix[n-i-1]=sum;
-            sum+=nums[n-i-1];
-        }
         long long mini=INT_MAX;
+        long long sum=0;
         for(int i=0;i<n;i++){
             int l_ele=i+1;
             int r_ele=n-i-1;
-            long long l_num=prefix[i];
-            long long r_num=suffix[i];
+            sum+=nums[i];
+            long long l_num=sum;
+            long long r_num=totalSum-sum;
             long long ans;
             if(l_ele==0){
                 ans=abs(0-(r_num/r_ele));
