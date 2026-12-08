@@ -4,17 +4,15 @@ public:
         int n=nums.size();
         vector<long long>prefix(n,0);
         vector<long long>suffix(n,0);
-        long long sum=0;
+        long long sum=0,sum1=0;
         for(int i=0;i<n;i++){
             sum+=nums[i];
             prefix[i]=sum;
+            suffix[n-i-1]=sum1;
+            sum1+=nums[n-i-1];
         }
-        sum=0;
+
         int idx=n;
-        for(int i=0;i<n;i++){
-            suffix[n-i-1]=sum;
-            sum+=nums[n-i-1];
-        }
         long long mini=INT_MAX;
         for(int i=0;i<n;i++){
             int l_ele=i+1;
