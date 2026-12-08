@@ -57,17 +57,16 @@ The average difference of index 0 is: |0 / 1 - 0| = |0 - 0| = 0.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 11 ms (beats 14.29%)  
-**Memory:** 94.9 MB (beats 5.39%)  
-**Submitted:** 2026-12-08T19:19:30.251Z  
+**Runtime:** 3 ms (beats 77.09%)  
+**Memory:** 82.2 MB (beats 47.44%)  
+**Submitted:** 2026-12-08T19:20:31.916Z  
 
 ```cpp
 class Solution {
 public:
     int minimumAverageDifference(vector<int>& nums) {
         int n=nums.size();
-        vector<long long>prefix(n,0);
-        vector<long long>suffix(n,0);
+
         long long totalSum=0;
         for(int i=0;i<n;i++){
             totalSum+=nums[i];
@@ -83,13 +82,10 @@ public:
             long long l_num=sum;
             long long r_num=totalSum-sum;
             long long ans;
-            if(l_ele==0){
-                ans=abs(0-(r_num/r_ele));
-            }
             if(r_ele==0){
                 ans=abs((l_num/l_ele)-0);
             }
-            if(l_ele!=0 && r_ele!=0)ans=abs((l_num/l_ele)-(r_num/r_ele));
+            else ans=abs((l_num/l_ele)-(r_num/r_ele));
             if(mini>ans){
                 mini=ans;
                 idx=i;
