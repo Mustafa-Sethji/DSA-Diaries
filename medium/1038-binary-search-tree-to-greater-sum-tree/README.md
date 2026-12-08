@@ -45,9 +45,9 @@ Output: [1,null,1]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 2 ms (beats 2.41%)  
-**Memory:** 12.3 MB (beats 5.24%)  
-**Submitted:** 2026-12-08T04:29:40.918Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 11.8 MB (beats 5.24%)  
+**Submitted:** 2026-12-08T04:29:50.519Z  
 
 ```cpp
 /**
