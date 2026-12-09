@@ -48,9 +48,9 @@ Explanation: Root is considered as good.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 98 ms (beats 56.57%)  
-**Memory:** 88.5 MB (beats 8.85%)  
-**Submitted:** 2026-09-26T11:21:03.318Z  
+**Runtime:** 125 ms (beats 5.01%)  
+**Memory:** 88.1 MB (beats 94.72%)  
+**Submitted:** 2026-12-09T05:25:01.730Z  
 
 ```cpp
 /**
@@ -66,21 +66,20 @@ Explanation: Root is considered as good.
  */
 class Solution {
 public:
-    int count_good(TreeNode*root,int maxi){
-        if(root==NULL) return 0;
+    int count=1;
+    void solve(TreeNode*node,int parent_val){
+        if(!node)return;
 
-        int l=0,r=0,curr=0;
-        if(root->val>=maxi){
-            curr=1;
-            maxi=root->val;
+        if(node->val>=parent_val){
+            count++;
         }
-        if(root->left)l+=count_good(root->left,maxi);
-        if(root->right)r+=count_good(root->right,maxi);
-
-        return l+r+curr;
+        solve(node->left,max(parent_val,node->val));
+        solve(node->right,max(parent_val,node->val));
     }
     int goodNodes(TreeNode* root) {
-        return count_good(root,root->val);
+        solve(root->left,root->val);
+        solve(root->right,root->val);
+        return count;
     }
 };
 ```
