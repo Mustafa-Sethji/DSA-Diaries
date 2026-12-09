@@ -39,9 +39,9 @@ Output: 99
 ## Solution
 
 **Language:** C++  
-**Runtime:** 4 ms (beats 34.59%)  
-**Memory:** 16.2 MB (beats 61.14%)  
-**Submitted:** 2026-12-09T07:28:47.835Z  
+**Runtime:** 3 ms (beats 48.18%)  
+**Memory:** 16.3 MB (beats 43.09%)  
+**Submitted:** 2026-12-09T07:28:58.058Z  
 
 ```cpp
 class Solution {
