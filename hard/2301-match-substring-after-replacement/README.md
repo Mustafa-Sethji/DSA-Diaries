@@ -59,9 +59,9 @@ Now sub = "l33tb" is a substring of s, so we return true.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 345 ms (beats 31.33%)  
-**Memory:** 22.8 MB (beats 33.74%)  
-**Submitted:** 2026-12-09T11:59:34.595Z  
+**Runtime:** 366 ms (beats 31.33%)  
+**Memory:** 22.7 MB (beats 33.74%)  
+**Submitted:** 2026-12-09T11:59:57.734Z  
 
 ```cpp
 class Solution {
