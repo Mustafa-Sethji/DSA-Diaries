@@ -55,69 +55,56 @@ The minimum total cost possible can be achieved by dividing `nums` into subarray
 ## Solution
 
 **Language:** C++  
-**Runtime:** 101 ms (beats 40.62%)  
-**Memory:** 49.1 MB (beats 78.13%)  
-**Submitted:** 2026-12-18T20:19:45.910Z  
+**Runtime:** 138 ms (beats 22.92%)  
+**Memory:** 50.2 MB (beats 26.04%)  
+**Submitted:** 2026-12-19T06:06:34.783Z  
 
 ```cpp
-
-//Approach-2 (Recursion Memoization Optimal - ACCEPTED
-//T.C : O(n^2)
-//S.C : O(n)
 class Solution {
-public:
-    typedef long long ll;
-    int n;
-    ll memo[1001];
+public://total_cost=X+Y. where X=(nums[0 to r]*cost[l to r])
+                            // Y=(K*i*cost[l to r])
+                            
+    vector<int>prefix_cost;
+    vector<int>prefix_nums;
+    int n,K;
+    vector<long long>dp;
+    long long solve(int l){
+        if(l>=n)return 0;
+        if(dp[l]!=-1)return dp[l];
+        long long best = LLONG_MAX;
 
-    ll solve(int l, int k, vector<ll>& prefixNums, vector<ll>& prefixCost) {
+        for(int r=l;r<n;r++){
+            long long sub_arr_costsum=prefix_cost[r];
+            if(l!=0)sub_arr_costsum=prefix_cost[r]-prefix_cost[l-1];
 
-        if(l == n) {
-            return 0;
+            long long X=prefix_nums[r]*sub_arr_costsum;
+
+            long long Y=prefix_cost[n-1];
+            if(l!=0)Y=Y-prefix_cost[l-1];
+            Y*=K;
+            long long total_cost=X+Y;
+            best=min(best,total_cost+solve(r+1));
         }
 
-        if(memo[l] != -1) {
-            return memo[l];
-        }
-
-        ll best = LLONG_MAX;
-
-        ll costBeforeStart  = (l > 0) ? prefixCost[l-1] : 0;
-        ll remainingCostSum = prefixCost[n-1] - costBeforeStart; //[l...n-1] ka cost sum milgaya
-
-        for(int r = l; r < n; r++) {
-            ll subarrayCostSum = prefixCost[r] - costBeforeStart; //l...r ka cost sum
-            
-            //current subarray l...r = X+Y
-            ll currSubArrayCost = (prefixNums[r] * subarrayCostSum) + (k * remainingCostSum);
-
-            best = min(best, currSubArrayCost + solve(r+1, k, prefixNums, prefixCost));
-        }
-
-        return memo[l] = best;
+        return dp[l]=best;
     }
-
-    ll minimumCost(vector<int>& nums, vector<int>& cost, int k) {
-        n = nums.size();
-
-        vector<ll> prefixNums(n);
-        vector<ll> prefixCost(n);
-
-        prefixNums[0] = nums[0];
-        prefixCost[0] = cost[0];
-
-        for(int i = 1; i < n; i++) {
-            prefixNums[i] = prefixNums[i-1] + nums[i];
-            prefixCost[i] = prefixCost[i-1] + cost[i];
+    long long minimumCost(vector<int>& nums, vector<int>& cost, int k) {
+        K=k;
+        int sum_nums=nums[0];
+        int sum_cost=cost[0];
+        n=nums.size();
+        dp.assign(n+1,-1);
+        prefix_nums.push_back(sum_nums);
+        prefix_cost.push_back(sum_cost);
+        for(int i=1;i<n;i++){
+            sum_nums+=nums[i];
+            sum_cost+=cost[i];
+            prefix_nums.push_back(sum_nums);
+            prefix_cost.push_back(sum_cost);
         }
-
-        memset(memo, -1, sizeof(memo));
-
-
-        return solve(0, k, prefixNums, prefixCost);
+        return solve(0);
     }
 };
-
 ```
 
 ---
