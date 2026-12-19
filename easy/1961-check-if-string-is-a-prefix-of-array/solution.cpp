@@ -4,8 +4,8 @@ public:
         string pref="";
         for(string str:words){
             pref+=str;
-            if(pref==s)return true;
+            if(pref==s)return 1;
         }
-        return false;
+        return 0;
     }
 };
