@@ -45,9 +45,9 @@ It is impossible to make s using a prefix of arr.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 29.59%)  
-**Memory:** 17.2 MB (beats 11.69%)  
-**Submitted:** 2026-12-19T06:12:17.165Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 17.3 MB (beats 9.07%)  
+**Submitted:** 2026-12-19T06:12:30.513Z  
 
 ```cpp
 class Solution {
@@ -56,9 +56,9 @@ public:
         string pref="";
         for(string str:words){
             pref+=str;
-            if(pref==s)return true;
+            if(pref==s)return 1;
         }
-        return false;
+        return 0;
     }
 };
 ```
