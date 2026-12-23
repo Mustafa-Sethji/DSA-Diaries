@@ -1,5 +1,5 @@
 /**************************************************************** C++ ****************************************************************/
-//Approach (check each character contribution to number of substrings) - Key Concept Similar to : https://www.youtube.com/watch?v=2uePsQzMDnA (Sum of Subarray Ranges | Leetcode 2104)
+
 //T.C : O(n)
 //S.C : O(1)
 class Solution {
