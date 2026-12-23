@@ -56,12 +56,12 @@ The total sum is 4 + 6 + 6 + 4 = 20.
 
 **Language:** C++  
 **Runtime:** 3 ms (beats 75.00%)  
-**Memory:** 14 MB (beats 30.71%)  
-**Submitted:** 2026-12-23T19:13:31.630Z  
+**Memory:** 13.9 MB (beats 48.37%)  
+**Submitted:** 2026-12-23T19:13:42.659Z  
 
 ```cpp
 /**************************************************************** C++ ****************************************************************/
-//Approach (check each character contribution to number of substrings) - Key Concept Similar to : https://www.youtube.com/watch?v=2uePsQzMDnA (Sum of Subarray Ranges | Leetcode 2104)
+
 //T.C : O(n)
 //S.C : O(1)
 class Solution {
