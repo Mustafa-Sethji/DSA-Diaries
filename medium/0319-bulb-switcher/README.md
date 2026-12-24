@@ -52,19 +52,15 @@ Output: 1
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 7.6 MB (beats 92.59%)  
-**Submitted:** 2026-12-24T13:01:21.499Z  
+**Memory:** 7.7 MB (beats 92.59%)  
+**Submitted:** 2026-12-24T13:12:39.540Z  
 
 ```cpp
 class Solution {
 public:
     int bulbSwitch(int n) {
-        int cnt=0;
-        for(int i=1;i<1e5;i++){
-            if(i*i<=n)cnt++;
-            else break;
-        }
-        return cnt;
+        return sqrt(n);
+        
     }
 };
 ```
