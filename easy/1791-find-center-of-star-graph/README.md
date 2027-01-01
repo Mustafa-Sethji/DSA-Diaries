@@ -43,29 +43,22 @@ Output: 1
 ## Solution
 
 **Language:** C++  
-**Runtime:** 291 ms (beats 5.24%)  
-**Memory:** 184.1 MB (beats 5.11%)  
-**Submitted:** 2027-01-01T07:03:21.114Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 99 MB (beats 62.86%)  
+**Submitted:** 2027-01-01T07:06:19.019Z  
 
 ```cpp
 class Solution {
 public:
     int findCenter(vector<vector<int>>& edges) {
-        unordered_set<int>st;
-        unordered_map<int,vector<int>>mp;
-        for(auto it:edges){
-            int u=it[0];
-            int v=it[1];
-            st.insert(u);
-            st.insert(v);
-            mp[v].push_back(u);
-            mp[u].push_back(v);
-        }
-        int n=st.size();
-        for(auto it:st){
-            if(mp[it].size()==n-1)return it;
-        }
-        return -1;
+        int a = edges[0][0];
+        int b = edges[0][1];
+
+        int c = edges[1][0];
+        int d = edges[1][1];
+        if(a==c || a==d)return a;
+        return b;
+
     }
 };
 ```
